@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wasl-navy: #0B1F3A;
+  --wasl-navy-deep: #07162B;
+  --wasl-turquoise: #19C3B1;
+  --wasl-turquoise-dark: #12A394;
+  --wasl-white: #FFFFFF;
+  --wasl-surface: #F4F7F8;
+  --wasl-slate: #64748B;
+  --wasl-border: rgba(11, 31, 58, 0.09);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--wasl-navy);
+  --color-navy-deep: var(--wasl-navy-deep);
+  --color-turquoise: var(--wasl-turquoise);
+  --color-turquoise-dark: var(--wasl-turquoise-dark);
+  --color-surface: var(--wasl-surface);
+  --color-slate-muted: var(--wasl-slate);
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--wasl-white);
+  color: var(--wasl-navy);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural line grid inspired by Linear & Vercel */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.font-arabic {
+  font-family: var(--font-cairo), var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
