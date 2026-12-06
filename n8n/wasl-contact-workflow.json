@@ -1,0 +1,220 @@
+{
+  "name": "Wasl Agency — Contact Form Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Wasl Contact Form Workflow\n\n1. Open the **3 Gmail nodes** and select your Gmail credential.\n2. Toggle the workflow **Active** (top-right).\n3. Open the **Contact Webhook** node and copy the **Production URL**.\n4. Add to `d:\\wasl\\website\\.env.local`:\n   `CONTACT_WEBHOOK_URL=<your-production-url>`\n5. Restart the Next.js server.",
+        "height": 230,
+        "width": 360,
+        "color": 4
+      },
+      "id": "note-setup-guide",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 120]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "wasl-contact",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-wasl-contact",
+      "name": "Contact Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 420],
+      "webhookId": "b6b8d21e-5a8b-4a8e-9b5e-7f9a1c3d0101"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-fullName",
+              "name": "fullName",
+              "value": "={{ $json.body.fullName || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-businessName",
+              "name": "businessName",
+              "value": "={{ $json.body.businessName || 'Not provided' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-email",
+              "name": "email",
+              "value": "={{ $json.body.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-service",
+              "name": "service",
+              "value": "={{ $json.body.service || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-message",
+              "name": "message",
+              "value": "={{ $json.body.message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-lang",
+              "name": "lang",
+              "value": "={{ $json.body.lang === 'ar' ? 'ar' : 'en' }}",
+              "type": "string"
+            },
+            {
+              "id": "field-submittedAt",
+              "name": "submittedAt",
+              "value": "={{ $json.body.submittedAt || $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-normalize-lead",
+      "name": "Normalize Lead Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 420]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "waslagency.eg@gmail.com",
+        "subject": "=[Wasl Inquiry] {{ $json.service }} — {{ $json.fullName }}",
+        "emailType": "text",
+        "message": "=New contact form inquiry from Wasl Agency website:\n\nFull Name: {{ $json.fullName }}\nBusiness Name: {{ $json.businessName }}\nEmail: {{ $json.email }}\nService Needed: {{ $json.service }}\nLanguage: {{ $json.lang }}\nSubmitted At: {{ $json.submittedAt }}\n\nProject Details:\n{{ $json.message }}",
+        "options": {
+          "replyTo": "={{ $json.email }}"
+        }
+      },
+      "id": "gmail-notify-wasl",
+      "name": "Notify Wasl (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [720, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "lang-is-ar",
+              "leftValue": "={{ $json.lang }}",
+              "rightValue": "ar",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-language-check",
+      "name": "Is Arabic?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 520]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "شكراً لتواصلك مع وكالة وصل | Wasl Agency",
+        "emailType": "text",
+        "message": "=أهلاً {{ $json.fullName }}،\n\nشكراً لتواصلك مع وكالة وصل (Wasl Agency). استلمنا رسالتك بخصوص \"{{ $json.service }}\"، وسيقوم فريقنا بمراجعة التفاصيل والرد عليك قريباً.\n\nمع التحية،\nفريق وكالة وصل\nwaslagency.eg@gmail.com",
+        "options": {}
+      },
+      "id": "gmail-reply-ar",
+      "name": "Auto-Reply (Arabic)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [980, 440]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "We received your inquiry — Wasl Agency",
+        "emailType": "text",
+        "message": "=Hi {{ $json.fullName }},\n\nThank you for reaching out to Wasl Agency. We have received your inquiry regarding \"{{ $json.service }}\" and will get back to you shortly.\n\nBest regards,\nWasl Agency\nwaslagency.eg@gmail.com",
+        "options": {}
+      },
+      "id": "gmail-reply-en",
+      "name": "Auto-Reply (English)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [980, 620]
+    }
+  ],
+  "connections": {
+    "Contact Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead Fields": {
+      "main": [
+        [
+          {
+            "node": "Notify Wasl (Gmail)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is Arabic?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Arabic?": {
+      "main": [
+        [
+          {
+            "node": "Auto-Reply (Arabic)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auto-Reply (English)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
