@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Sora, Cairo } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { Analytics } from "@vercel/analytics/next";
 
 const sora = Sora({
   variable: "--font-sora",
@@ -80,6 +81,7 @@ export default function RootLayout({
           />
         </noscript>
         <LanguageProvider>{children}</LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
