@@ -38,11 +38,11 @@ function subscribeLang(callback: () => void) {
 
 function getLangSnapshot(): Language {
   const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-  return saved === "ar" ? "ar" : "en";
+  return saved === "en" ? "en" : "ar";
 }
 
 function getLangServerSnapshot(): Language {
-  return "en";
+  return "ar";
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
