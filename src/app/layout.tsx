@@ -19,9 +19,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Wasl Agency | Connect Your Business to the Future",
+  title: "Wasl AI | مساعد المبيعات والتسويق من وصل",
   description:
-    "Wasl Agency (وصل) is an AI automation agency based in Egypt helping small and medium-sized businesses automate repetitive tasks, improve customer communication, and build smarter systems.",
+    "جرّب رحلة عميل مع وصل من تخطيط المحتوى وجدولة النشر لحد متابعة الرسائل والحجوزات وتقارير المبيعات.",
   keywords: [
     "Wasl Agency",
     "وصل",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     "API Integrations",
   ],
   openGraph: {
-    title: "Wasl Agency | Connect Your Business to the Future",
+    title: "Wasl AI | مساعد المبيعات والتسويق من وصل",
     description:
-      "We build intelligent automation systems, AI-powered assistants, and seamless integrations that help businesses save time and work smarter.",
+      "Explore a Wasl AI demo from social content and follow-up to appointment booking and daily sales.",
     type: "website",
   },
 };
@@ -46,8 +46,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang="ar"
+      dir="rtl"
       className={`${sora.variable} ${cairo.variable} h-full antialiased`}
       suppressHydrationWarning
     >
