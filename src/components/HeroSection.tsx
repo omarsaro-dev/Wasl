@@ -1,115 +1,87 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, CalendarDays, ChartColumn, Clapperboard, Clock, MessagesSquare, UserRound } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
-import { HeroAutomationDiagram } from "@/components/HeroAutomationDiagram";
+
+const icons = [Clapperboard, Clock, MessagesSquare, UserRound, CalendarDays, ChartColumn];
+const journey = {
+  ar: [
+    ["المحتوى", "فيديو قصير للعيادة", "لقطة لابتسامة، بعدها جولة في العيادة. نختم بسؤال «تحب تحجز كشف إمتى؟»", "راجع البوست"],
+    ["الجدولة", "الأحد • ٦ مساءً", "بوست الفيديو جاهز للنشر على صفحة العيادة بعد موافقتك.", "شوف أول رسالة"],
+    ["الرسائل", "منى بتسأل عن المواعيد", "«فيه كشف بكرة بعد الشغل؟»", "شوف المتابعة"],
+    ["المتابعة", "رد مقترح لمنى", "«أهلًا يا منى، متاح بكرة ٦ أو ٧ بالليل. أنهي ميعاد يناسبك؟»", "شوف اختيار منى"],
+    ["الحجز", "الإثنين • ٧ مساءً", "منى اختارت الساعة ٧. بعد تأكيد العيادة، الميعاد بيتسجّل في التقويم.", "افتح التقرير"],
+    ["التقرير", "ملخص مبيعات اليوم", "٨ استفسارات، ٣ حجوزات، ودفعتين بإجمالي ١٬٠٠٠ جنيه. باقي ٥ عملاء للمتابعة.", "ابدأ من الأول"],
+  ],
+  en: [
+    ["Content", "A short clinic video", "Open with a smile, tour the clinic, then ask “When would you like a checkup?”", "Review post"],
+    ["Schedule", "Sunday • 6 pm", "The video is ready to go on the clinic page once you approve it.", "See first message"],
+    ["Inbox", "Mona asks about slots", "“Can I book a checkup after work tomorrow?”", "See follow-up"],
+    ["Follow-up", "Suggested reply", "“Hi Mona, we have 6 or 7 pm tomorrow. Which works for you?”", "See Mona’s choice"],
+    ["Booking", "Monday • 7 pm", "Mona chose 7 pm. Once the clinic confirms, the visit goes on the calendar.", "Open report"],
+    ["Report", "Daily sales summary", "8 inquiries, 3 bookings and 2 payments totaling EGP 1,000. 5 leads still need follow-up.", "Start over"],
+  ],
+};
 
 export function HeroSection() {
-  const { t } = useLanguage();
-  const prefersReduced = useReducedMotion();
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const { lang, scrollToContactWithService } = useLanguage();
+  const ar = lang === "ar";
+  const [index, select] = useState(0);
+  const steps = journey[lang];
+  const [, title, text, next] = steps[index];
+  const Icon = icons[index];
 
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden bg-white pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32"
-    >
-      {/* Clean Editorial Grid + Soft Top/Side Turquoise Glow */}
-      <div className="bg-editorial-grid absolute inset-0 pointer-events-none" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 end-0 h-[520px] w-[520px] rounded-full bg-[#19C3B1]/[0.09] blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-white to-transparent"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
-          {/* Left / Start: Typography & CTAs */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 text-start"
-          >
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#0B1F3A]/10 bg-[#F4F7F8] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#0B1F3A]">
-              <span className="h-2 w-2 rounded-full bg-[#19C3B1]" />
-              <span>{t.hero.label}</span>
+    <section id="home" className="bg-editorial-grid bg-white pt-28 pb-16 lg:pt-40 lg:pb-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
+        <div>
+          <span className="text-lg font-bold text-[#0B7A7A]" dir="ltr">Wasl AI</span>
+          <h1 className="mt-4 text-4xl font-bold leading-[1.4] text-[#0F172A] sm:text-5xl xl:text-6xl">
+            {ar ? "من أول بوست" : "From first post"}<br />
+            <span className="text-[#0B7A7A]">{ar ? "لحد تأكيد الحجز" : "to booked visit"}</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
+            {ar ? "وصل بيساعدك تجهّز محتوى وفيديوهات، تجدول النشر، وتتابع رسايل العملاء ومواعيدهم. وفي آخر اليوم تشوف مبيعاتك ومين محتاج رد." : "Plan posts and videos, schedule publishing, and follow up on messages and bookings. End the day with sales totals and a clear list of customers to contact."}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-5">
+            <button type="button" onClick={() => scrollToContactWithService("Wasl AI")} className="cursor-pointer rounded-xl bg-[#0F172A] px-6 py-4 font-bold text-white hover:bg-[#0B7A7A]">
+              {ar ? "اطلب ديمو لنشاطك" : "Request a demo"}
+            </button>
+            <a href="#services" className="font-semibold underline underline-offset-4">{ar ? "كل خدمات وصل" : "All services"}</a>
+          </div>
+          <p className="mt-5 text-sm leading-7 text-slate-600">
+            {ar ? "اشتراك مقترح " : "Proposed plan "}
+            <strong className="text-[#0B7A7A]">{ar ? "١٬٥٠٠ جنيه شهريًا" : "EGP 1,500/month"}</strong>
+            <br />{ar ? "بنحدد القنوات والتكلفة النهائية بعد مراجعة احتياجاتك." : "Channels and final pricing depend on your setup."}
+          </p>
+        </div>
+        <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-4 sm:p-7">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-bold">{ar ? "جرّب رحلة عميلة في عيادة" : "Explore a clinic visit"}</h2>
+            <span className="shrink-0 rounded-full bg-slate-100 px-3 py-2 text-xs">{ar ? "مثال توضيحي" : "Sample data"}</span>
+          </div>
+          <div className="my-5 grid grid-cols-3 gap-2">
+            {steps.map(([label], i) => {
+              const SymbolIcon = icons[i];
+              return (
+                <button type="button" key={i} aria-pressed={index === i} onClick={() => select(i)}
+                  className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-slate-200 py-3 text-xs font-semibold hover:border-teal-700 aria-pressed:border-teal-700 aria-pressed:bg-teal-50 aria-pressed:text-teal-800 sm:text-sm">
+                  <SymbolIcon size={20} aria-hidden />{label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="rounded-2xl bg-slate-50 p-5">
+            <div aria-live="polite" aria-atomic="true" className="min-h-44">
+              <div className="flex items-center justify-between text-teal-700"><Icon aria-hidden /><b dir="ltr">{index + 1} / 6</b></div>
+              <h3 className="my-3 text-xl font-bold">{title}</h3>
+              <p className="leading-7 text-slate-600">{text}</p>
             </div>
-
-            {/* Main Headline */}
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#0B1F3A] leading-[1.12]">
-              {t.hero.headlinePrefix}
-              <span className="relative inline-block text-[#19C3B1]">
-                {t.hero.headlineHighlight}
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 inset-x-0 h-[3px] rounded-full bg-[#19C3B1]/35"
-                />
-              </span>
-              {t.hero.headlineSuffix}
-            </h1>
-
-            {/* Supporting Text */}
-            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#64748B]">
-              {t.hero.supportingText}
-            </p>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("contact");
-                }}
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0B1F3A] px-7 py-3.5 text-sm sm:text-base font-semibold text-white transition-all duration-200 hover:bg-[#0F2A4D] hover:shadow-[0_10px_28px_rgba(11,31,58,0.2)]"
-              >
-                <span>{t.hero.primaryCta}</span>
-                <ArrowRight className="h-4 w-4 text-[#19C3B1] transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
-              </a>
-
-              <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("projects");
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B1F3A]/15 bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-[#0B1F3A] transition-all duration-200 hover:border-[#19C3B1] hover:bg-[#F4F7F8]"
-              >
-                <span>{t.hero.secondaryCta}</span>
-              </a>
-            </div>
-
-            {/* Trust Statement */}
-            <div className="mt-8 flex items-center gap-2.5 text-sm text-[#64748B]">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#19C3B1]" />
-              <span>{t.hero.trustStatement}</span>
-            </div>
-          </motion.div>
-
-          {/* Right / End: Connected Systems Diagram */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.65,
-              delay: 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-6"
-          >
-            <HeroAutomationDiagram />
-          </motion.div>
+            <button type="button" onClick={() => select((index + 1) % steps.length)} className="mt-3 flex cursor-pointer items-center gap-3 font-bold text-teal-800">
+              {next}<ArrowRight size={18} className="rtl:rotate-180" aria-hidden />
+            </button>
+          </div>
         </div>
       </div>
     </section>
