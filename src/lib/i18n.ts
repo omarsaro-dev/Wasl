@@ -523,6 +523,7 @@ export const translations: Record<Language, TranslationContent> = {
         service: "Service Needed",
         servicePlaceholder: "Select a service",
         serviceOptions: [
+          "Wasl AI",
           "AI Automation",
           "AI Chatbots & Assistants",
           "Business Process Automation",
@@ -907,6 +908,7 @@ export const translations: Record<Language, TranslationContent> = {
         service: "الخدمة المطلوبة",
         servicePlaceholder: "اختر الخدمة",
         serviceOptions: [
+          "Wasl AI",
           "الأتمتة بالذكاء الاصطناعي",
           "الشات بوت والمساعدون الأذكياء",
           "أتمتة عمليات الأعمال",
