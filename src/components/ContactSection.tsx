@@ -325,7 +325,7 @@ export function ContactSection() {
                         </label>
                         <input
                           id="contact-email"
-                          type="email" dir="ltr" autoComplete="email"
+                          type="email" autoComplete="email"
                           dir="ltr"
                           value={form.email}
                           onChange={(e) => {
