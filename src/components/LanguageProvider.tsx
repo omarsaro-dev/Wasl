@@ -36,9 +36,15 @@ function subscribeLang(callback: () => void) {
   };
 }
 
+let sessionLang: Language | undefined;
+
 function getLangSnapshot(): Language {
-  const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-  return saved === "en" ? "en" : "ar";
+  if (sessionLang) return sessionLang;
+  try {
+    return window.localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "ar";
+  } catch {
+    return "ar";
+  }
 }
 
 function getLangServerSnapshot(): Language {
@@ -51,7 +57,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     getLangSnapshot,
     getLangServerSnapshot
   );
-  const [selectedService, setSelectedService] = useState<string>("");
+  const [serviceIndex, setServiceIndex] = useState(-1);
+  const options = translations[lang].contact.form.serviceOptions;
+  const selectedService = options[serviceIndex] ?? "";
+  const setSelectedService = useCallback((name: string) => {
+    setServiceIndex(options.indexOf(name));
+  }, [options]);
 
   const dir: "ltr" | "rtl" = lang === "ar" ? "rtl" : "ltr";
 
@@ -62,25 +73,26 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [lang, dir]);
 
   const setLang = useCallback((nextLang: Language) => {
-    window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
+      sessionLang = undefined;
+    } catch {
+      sessionLang = nextLang;
+    }
     window.dispatchEvent(new Event(LANG_EVENT_NAME));
-    setSelectedService("");
   }, []);
 
   const toggleLang = useCallback(() => {
-    const nextLang: Language = getLangSnapshot() === "en" ? "ar" : "en";
-    window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
-    window.dispatchEvent(new Event(LANG_EVENT_NAME));
-    setSelectedService("");
-  }, []);
+    setLang(lang === "en" ? "ar" : "en");
+  }, [lang, setLang]);
 
   const scrollToContactWithService = useCallback((serviceName: string) => {
     setSelectedService(serviceName);
     const contactEl = document.getElementById("contact");
     if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
+      contactEl.scrollIntoView();
     }
-  }, []);
+  }, [setSelectedService]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
@@ -99,6 +111,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       setLang,
       toggleLang,
       selectedService,
+      setSelectedService,
       scrollToContactWithService,
     ]
   );

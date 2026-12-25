@@ -58,3 +58,10 @@ body {
     scroll-behavior: auto;
   }
 }
+
+html { scroll-padding-top: 6rem; }
+:focus-visible { outline: 3px solid #0b7a7a; outline-offset: 4px; }
+[dir="rtl"] :is(h1, h2, h3, .tracking-wider, .tracking-tight) { letter-spacing: normal; }
+@media (max-width: 639px) {
+  #contact :is(input, select, textarea) { font-size: 16px; min-width: 0; max-width: 100%; }
+}

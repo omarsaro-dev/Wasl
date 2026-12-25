@@ -130,7 +130,7 @@ export function ServicesSection() {
             const isExpanded = expandedId === service.id;
             return (
               <Reveal key={service.id} delay={index * 0.06}>
-                <article className="group relative flex h-full flex-col justify-between rounded-2xl border border-[#0B1F3A]/[0.09] bg-white p-7 sm:p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#19C3B1]/60 hover:shadow-[0_16px_40px_-12px_rgba(11,31,58,0.1)]">
+                <article id={service.id} className="group relative flex h-full flex-col justify-between rounded-2xl border border-[#0B1F3A]/[0.09] bg-white p-7 sm:p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#19C3B1]/60 hover:shadow-[0_16px_40px_-12px_rgba(11,31,58,0.1)]">
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#0B1F3A]/[0.08] bg-[#F4F7F8] transition-colors duration-300 group-hover:border-[#19C3B1]/40 group-hover:bg-[#19C3B1]/[0.08]">

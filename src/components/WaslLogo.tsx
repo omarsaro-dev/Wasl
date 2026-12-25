@@ -48,7 +48,7 @@ export function WaslLogo({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src="/logos/wasl-logo-en.png"
-            alt="Wasl Agency"
+            alt="Wasl AI"
             draggable={false}
             className="absolute max-w-none select-none pointer-events-none"
             style={{
@@ -62,7 +62,7 @@ export function WaslLogo({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src="/logos/wasl-logo-ar.png"
-            alt="وكالة وصل"
+            alt="وصل"
             draggable={false}
             className="absolute max-w-none select-none pointer-events-none"
             style={{

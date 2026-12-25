@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     "جرّب رحلة عميل مع وصل من تخطيط المحتوى وجدولة النشر لحد متابعة الرسائل والحجوزات وتقارير المبيعات.",
   keywords: [
-    "Wasl Agency",
+    "Wasl AI",
     "وصل",
     "AI Automation Agency Egypt",
     "n8n Automation",
@@ -34,8 +34,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Wasl AI | مساعد المبيعات والتسويق من وصل",
     description:
-      "Explore a Wasl AI demo from social content and follow-up to appointment booking and daily sales.",
+      "جرّب وصل للرد على رسائل العملاء ومتابعة الحجوزات وإدارة المحتوى والمبيعات.",
     type: "website",
+    siteName: "Wasl AI",
+    locale: "ar_EG",
   },
 };
 

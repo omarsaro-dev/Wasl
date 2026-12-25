@@ -264,7 +264,7 @@ export function ProjectsSection() {
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[#0B1F3A]/12 bg-white p-6 sm:p-8 shadow-2xl"
+              className="relative w-full max-w-2xl max-h-[90dvh] overscroll-contain overflow-y-auto rounded-2xl border border-[#0B1F3A]/12 bg-white p-6 sm:p-8 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -341,8 +341,12 @@ export function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => {
-                    const fallbackService =
-                      t.contact.form.serviceOptions[0] ?? "";
+                    const serviceId = selectedProject.id === "paint-pricing-ai"
+                      ? "ai-chatbots"
+                      : "process-automation";
+                    const fallbackService = t.services.items.find(
+                      (service) => service.id === serviceId
+                    )?.title ?? "Wasl AI";
                     setSelectedProject(null);
                     scrollToContactWithService(fallbackService);
                   }}

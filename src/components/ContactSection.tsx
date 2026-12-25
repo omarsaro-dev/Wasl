@@ -1,5 +1,7 @@
 "use client";
 
+import { instagram } from "@/lib/social";
+
 import React, { useState } from "react";
 import {
   AlertCircle,
@@ -61,6 +63,7 @@ export function ContactSection() {
     {}
   );
   const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [manualCopy, setManualCopy] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const validate = (): boolean => {
@@ -85,7 +88,7 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (status === "submitting" || !validate()) return;
 
     setStatus("submitting");
     try {
@@ -126,7 +129,7 @@ export function ContactSection() {
 
   const buildMailtoHref = () => {
     const subject = encodeURIComponent(
-      `[Wasl Agency] ${selectedService} — ${form.fullName}`
+      `[Wasl AI] ${selectedService} — ${form.fullName}`
     );
     const body = encodeURIComponent(buildSummaryText());
     return `mailto:waslagency.eg@gmail.com?subject=${subject}&body=${body}`;
@@ -138,7 +141,7 @@ export function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard might be restricted in some environments
+      setManualCopy(true);
     }
   };
 
@@ -150,6 +153,7 @@ export function ContactSection() {
       message: "",
     });
     setSelectedService("");
+    setManualCopy(false);
     setErrors({});
     setStatus("idle");
   };
@@ -186,7 +190,7 @@ export function ContactSection() {
                     <div className="text-xs font-medium text-[#64748B]">
                       {t.contact.emailLabel}
                     </div>
-                    <div className="text-sm font-semibold text-[#0B1F3A] truncate">
+                    <div dir="ltr" className="text-sm font-semibold text-[#0B1F3A] [overflow-wrap:anywhere]">
                       waslagency.eg@gmail.com
                     </div>
                   </div>
@@ -195,7 +199,7 @@ export function ContactSection() {
               </a>
 
               <a
-                href="https://instagram.com/waslagency.eg"
+                href={instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-between rounded-2xl border border-[#0B1F3A]/[0.09] bg-white p-4 transition-all duration-200 hover:border-[#19C3B1]/60 hover:shadow-sm"
@@ -209,7 +213,7 @@ export function ContactSection() {
                       {t.contact.instagramLabel}
                     </div>
                     <div className="text-sm font-semibold text-[#0B1F3A] truncate" dir="ltr">
-                      @waslagency.eg
+                      {instagram.handle}
                     </div>
                   </div>
                 </div>
@@ -258,8 +262,8 @@ export function ContactSection() {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <form aria-busy={status === "submitting"} onSubmit={handleSubmit} noValidate className="space-y-5">
+                    <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
                           htmlFor="contact-fullName"
@@ -268,7 +272,7 @@ export function ContactSection() {
                           {t.contact.form.fullName} *
                         </label>
                         <input
-                          id="contact-fullName"
+                          id="contact-fullName" autoComplete="name"
                           type="text"
                           value={form.fullName}
                           onChange={(e) => {
@@ -299,7 +303,7 @@ export function ContactSection() {
                           {t.contact.form.businessName}
                         </label>
                         <input
-                          id="contact-businessName"
+                          id="contact-businessName" autoComplete="organization"
                           type="text"
                           value={form.businessName}
                           onChange={(e) =>
@@ -311,7 +315,7 @@ export function ContactSection() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div className="grid min-w-0 grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
                           htmlFor="contact-email"
@@ -321,7 +325,7 @@ export function ContactSection() {
                         </label>
                         <input
                           id="contact-email"
-                          type="email"
+                          type="email" dir="ltr" autoComplete="email"
                           dir="ltr"
                           value={form.email}
                           onChange={(e) => {
@@ -415,16 +419,16 @@ export function ContactSection() {
                     </div>
 
                     {/* Honest unconfigured backend notice with real mailto + copy fallback */}
-                    {status === "unconfigured" ? (
-                      <div className="rounded-xl border border-[#0B1F3A]/15 bg-[#F4F7F8] p-4 space-y-3">
+                    {status === "unconfigured" || status === "error" ? (
+                      <div role="status" className="rounded-xl border border-[#0B1F3A]/15 bg-[#F4F7F8] p-4 space-y-3">
                         <div className="flex items-start gap-2.5">
                           <AlertCircle className="h-5 w-5 shrink-0 text-[#12A394] mt-0.5" />
                           <div>
                             <div className="text-sm font-semibold text-[#0B1F3A]">
-                              {t.contact.form.unconfiguredTitle}
+                              {status === "error" ? t.contact.form.errorTitle : t.contact.form.unconfiguredTitle}
                             </div>
                             <p className="mt-1 text-xs leading-relaxed text-[#64748B]">
-                              {t.contact.form.unconfiguredMessage}
+                              {status === "error" ? t.contact.form.errorMessage : t.contact.form.unconfiguredMessage}
                             </p>
                           </div>
                         </div>
@@ -449,20 +453,11 @@ export function ContactSection() {
                             </span>
                           </button>
                         </div>
-                      </div>
-                    ) : null}
-
-                    {status === "error" ? (
-                      <div className="rounded-xl border border-red-200 bg-red-50 p-4 flex items-start gap-2.5">
-                        <AlertCircle className="h-5 w-5 shrink-0 text-red-600 mt-0.5" />
-                        <div>
-                          <div className="text-sm font-semibold text-red-900">
-                            {t.contact.form.errorTitle}
-                          </div>
-                          <p className="mt-1 text-xs leading-relaxed text-red-700">
-                            {t.contact.form.errorMessage}
-                          </p>
-                        </div>
+                        {manualCopy && (
+                          <textarea readOnly rows={6} dir="auto" aria-label={t.contact.form.copyMessage}
+                            onFocus={(event) => event.currentTarget.select()}
+                            className="w-full rounded-lg bg-white p-3" value={buildSummaryText()} />
+                        )}
                       </div>
                     ) : null}
 

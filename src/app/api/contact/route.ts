@@ -22,6 +22,12 @@ export async function POST(req: Request) {
     );
   }
 
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      [body.fullName, body.businessName, body.email, body.service, body.message]
+        .some((value) => value != null && typeof value !== "string")) {
+    return NextResponse.json({ ok: false, code: "INVALID_REQUEST" }, { status: 400 });
+  }
+
   const fullName = (body.fullName ?? "").trim();
   const businessName = (body.businessName ?? "").trim();
   const email = (body.email ?? "").trim();
@@ -110,7 +116,7 @@ export async function POST(req: Request) {
         process.env.CONTACT_TO_EMAIL || "waslagency.eg@gmail.com";
       const fromEmail =
         process.env.CONTACT_FROM_EMAIL ||
-        "Wasl Website <onboarding@resend.dev>";
+        "Wasl AI <onboarding@resend.dev>";
 
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -122,7 +128,7 @@ export async function POST(req: Request) {
           from: fromEmail,
           to: [toEmail],
           reply_to: email,
-          subject: `[Wasl Inquiry] ${service} — ${fullName}`,
+          subject: `[Wasl AI Inquiry] ${service} — ${fullName}`,
           text: [
             `Full Name: ${fullName}`,
             `Business Name: ${businessName || "Not provided"}`,

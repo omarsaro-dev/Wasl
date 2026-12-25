@@ -1,5 +1,7 @@
 "use client";
 
+import { instagram } from "@/lib/social";
+
 import { useState } from "react";
 import { ArrowRight, CalendarDays, ChartColumn, Clapperboard, Clock, MessagesSquare, UserRound } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -42,12 +44,15 @@ export function HeroSection() {
             <span className="text-[#0B7A7A]">{ar ? "لحد تأكيد الحجز" : "to booked visit"}</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
-            {ar ? "وصل بيساعدك تجهّز محتوى وفيديوهات، تجدول النشر، وتتابع رسايل العملاء ومواعيدهم. وفي آخر اليوم تشوف مبيعاتك ومين محتاج رد." : "Plan posts and videos, schedule publishing, and follow up on messages and bookings. End the day with sales totals and a clear list of customers to contact."}
+            {ar ? "وصل بيساعدك تجهّز محتوى وفيديوهات، تجدول النشر، وترد على العملاء بلهجتك وتتابع الحجوزات. وفي آخر اليوم تشوف مبيعاتك ومين محتاج رد." : "Plan posts and videos, schedule publishing, reply in your brand’s voice, and follow up on bookings. End the day with sales totals and a clear list of customers to contact."}
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <button type="button" onClick={() => scrollToContactWithService("Wasl AI")} className="cursor-pointer rounded-xl bg-[#0F172A] px-6 py-4 font-bold text-white hover:bg-[#0B7A7A]">
               {ar ? "اطلب ديمو لنشاطك" : "Request a demo"}
             </button>
+            <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-teal-700 px-4 py-3 font-semibold text-teal-800 hover:bg-teal-50">
+              {ar ? "راسلنا على إنستجرام" : "Message us on Instagram"} <bdi dir="ltr">{instagram.handle}</bdi>
+            </a>
             <a href="#services" className="font-semibold underline underline-offset-4">{ar ? "كل خدمات وصل" : "All services"}</a>
           </div>
           <p className="mt-5 text-sm leading-7 text-slate-600">

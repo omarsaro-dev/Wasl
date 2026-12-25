@@ -183,12 +183,12 @@ export interface TranslationContent {
 export const translations: Record<Language, TranslationContent> = {
   en: {
     meta: {
-      title: "Wasl Agency | Connect Your Business to the Future",
+      title: "Wasl AI | Connect Your Business to the Future",
       description:
-        "Wasl Agency builds intelligent AI automation systems, smart assistants, and seamless integrations for growing businesses in Egypt and beyond.",
+        "Wasl AI builds intelligent AI automation systems, smart assistants, and seamless integrations for growing businesses in Egypt and beyond.",
     },
     brand: {
-      name: "Wasl Agency",
+      name: "Wasl AI",
       tagline: "Connect Your Business to the Future.",
       positioning: "AI Automation & Business Solutions Agency",
       location: "Based in Egypt",
@@ -543,10 +543,10 @@ export const translations: Record<Language, TranslationContent> = {
         },
         successTitle: "Message Sent Successfully",
         successMessage:
-          "Thank you for reaching out to Wasl Agency. Your inquiry has been delivered and we will respond shortly.",
-        unconfiguredTitle: "Email Backend Not Connected Yet",
+          "Thank you for reaching out to Wasl AI. Your inquiry has been delivered and we will respond shortly.",
+        unconfiguredTitle: "Send your request by email",
         unconfiguredMessage:
-          "Your form input was validated, but no live email or webhook integration is configured on this server yet. To ensure we never pretend a message was sent, please send directly using your email app or copy your inquiry below.",
+          "Your request has not been sent. Open your email app to review and send it, or copy the details and message us on Instagram.",
         openEmailApp: "Send via Email App",
         copyMessage: "Copy Inquiry Details",
         copied: "Copied!",
@@ -563,17 +563,17 @@ export const translations: Record<Language, TranslationContent> = {
       navigationTitle: "Navigation",
       servicesTitle: "Services",
       connectTitle: "Connect",
-      copyright: "Wasl Agency. All rights reserved.",
+      copyright: "Wasl AI. All rights reserved.",
     },
   },
   ar: {
     meta: {
-      title: "وكالة وصل | اربط عملك بالمستقبل",
+      title: "وصل | اربط عملك بالمستقبل",
       description:
-        "وكالة وصل تبني أنظمة أتمتة ذكية، ومساعدين مدعومين بالذكاء الاصطناعي، وتكاملات سلسة للشركات الصغيرة والمتوسطة في مصر وخارجها.",
+        "وصل تبني أنظمة أتمتة ذكية، ومساعدين مدعومين بالذكاء الاصطناعي، وتكاملات سلسة للشركات الصغيرة والمتوسطة في مصر وخارجها.",
     },
     brand: {
-      name: "وكالة وصل",
+      name: "وصل",
       tagline: "اربط عملك بالمستقبل.",
       positioning: "وكالة أتمتة بالذكاء الاصطناعي وحلول الأعمال",
       location: "مقرها مصر",
@@ -752,7 +752,7 @@ export const translations: Record<Language, TranslationContent> = {
       eyebrow: "مشاريع ونماذج عملية",
       heading: "مصممة لحل مشكلات حقيقية.",
       description:
-        "نماذج وتجارب عملية توضح كيف تبني وكالة وصل أنظمة ذكاء اصطناعي وأتمتة قابلة للتطبيق.",
+        "نماذج وتجارب عملية توضح كيف تبني وصل أنظمة ذكاء اصطناعي وأتمتة قابلة للتطبيق.",
       viewProject: "عرض المشروع",
       closeModal: "إغلاق التفاصيل",
       architectureLabel: "بنية النظام",
@@ -928,10 +928,10 @@ export const translations: Record<Language, TranslationContent> = {
         },
         successTitle: "تم إرسال الرسالة بنجاح",
         successMessage:
-          "شكراً لتواصلك مع وكالة وصل. تم استلام رسالتك وسنرد عليك في أقرب وقت.",
-        unconfiguredTitle: "خدمة البريد غير مفعلة على الخادم بعد",
+          "شكراً لتواصلك مع وصل. تم استلام رسالتك وسنرد عليك في أقرب وقت.",
+        unconfiguredTitle: "أرسل طلبك بالبريد الإلكتروني",
         unconfiguredMessage:
-          "تم التحقق من بيانات النموذج، لكن لم يتم ربط خدمة بريد إلكتروني أو Webhook حية على هذا الخادم بعد. التزاماً بالشفافية، لن ندّعي إرسال الرسالة؛ يمكنك إرسالها مباشرة عبر تطبيق البريد أو نسخ التفاصيل أدناه.",
+          "لم تُرسل رسالتك بعد. افتح تطبيق البريد لمراجعتها وإرسالها، أو انسخ التفاصيل وراسلنا على إنستجرام.",
         openEmailApp: "إرسال عبر تطبيق البريد",
         copyMessage: "نسخ تفاصيل الرسالة",
         copied: "تم النسخ!",
@@ -948,7 +948,7 @@ export const translations: Record<Language, TranslationContent> = {
       navigationTitle: "التنقل",
       servicesTitle: "الخدمات",
       connectTitle: "التواصل",
-      copyright: "وكالة وصل. جميع الحقوق محفوظة.",
+      copyright: "وصل. جميع الحقوق محفوظة.",
     },
   },
 };

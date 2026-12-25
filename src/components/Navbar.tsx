@@ -61,6 +61,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
     } else {
@@ -72,39 +77,28 @@ export function Navbar() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      desktop.removeEventListener("change", closeOnDesktop);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobileOpen]);
-
-  const handleLinkClick = (href: string) => {
-    setMobileOpen(false);
-    const id = href.replace("#", "");
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled
+          scrolled || mobileOpen
             ? "bg-white/92 backdrop-blur-md border-b border-[#0B1F3A]/[0.08] shadow-[0_4px_24px_rgba(11,31,58,0.05)] py-3"
             : "bg-transparent py-5"
         }`}
       >
         <nav
-          aria-label="Primary"
+          aria-label={lang === "ar" ? "القائمة الرئيسية" : "Primary"}
           className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8"
         >
           {/* Left / Start: Official Wasl Logo */}
           <a
             href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLinkClick("#home");
-            }}
+            onClick={() => setMobileOpen(false)}
             className="relative z-10 flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#19C3B1] rounded-md"
             aria-label={t.brand.name}
           >
@@ -119,10 +113,7 @@ export function Navbar() {
                 <li key={link.id}>
                   <a
                     href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleLinkClick(link.href);
-                    }}
+                    onClick={() => setMobileOpen(false)}
                     className={`relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200 block ${
                       isActive
                         ? "text-[#0B1F3A] bg-[#F4F7F8]"
@@ -155,10 +146,7 @@ export function Navbar() {
 
             <a
               href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleLinkClick("#contact");
-              }}
+              onClick={() => setMobileOpen(false)}
               className="group inline-flex items-center gap-2 rounded-full bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#0F2A4D] hover:shadow-[0_6px_20px_rgba(11,31,58,0.18)]"
             >
               <span>{t.nav.cta}</span>
@@ -217,10 +205,7 @@ export function Navbar() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.04 * idx, duration: 0.25 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleLinkClick(link.href);
-                  }}
+                  onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-between border-b border-white/10 py-4 text-2xl font-semibold tracking-tight transition-colors ${
                     activeId === link.id
                       ? "text-[#19C3B1]"
@@ -236,10 +221,7 @@ export function Navbar() {
             <div className="relative z-10 mt-8 space-y-4">
               <a
                 href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleLinkClick("#contact");
-                }}
+                onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#19C3B1] px-6 py-4 text-base font-semibold text-[#0B1F3A] transition-transform active:scale-[0.99]"
               >
                 <span>{t.nav.cta}</span>
